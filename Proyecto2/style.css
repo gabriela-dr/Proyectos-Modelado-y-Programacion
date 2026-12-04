@@ -11,7 +11,6 @@ body{
 
 .container {
     width: fit-content;
-    margin-left: 50px;
     margin-top: 20px;
     display: flex;
     flex-direction: column;
@@ -48,14 +47,14 @@ body{
     font-variant-numeric: tabular-nums;
 }
 
-#resultGame{
+#result-game{
     min-height: 1.2em;
     font-weight: 600;
     color: #fbbf24;
     text-align: center;
 }
 
-.square.mines{
+.square.reveal-mine{
     background-color: #f8b4b4;
     border: solid 1px black;
 }
