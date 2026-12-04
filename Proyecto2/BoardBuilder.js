@@ -1,18 +1,21 @@
-class Board {
+import {Cell} from './CellState.js';
+export class Board {
     constructor() {
         this.rows = 0;
         this.cols = 0;
         this.mines = 0;
-        this.cellSize = 40;
         this.grid = [];
     }
 }
 
-class BoardBuilder {
+export class BoardBuilder {
     constructor() {
+        this.reset();
+    }
+    reset(){
         this.board = new Board();
     }
-
+    
     buildDimensions() {}
     buildCells() {
         this.board.grid = [];
@@ -25,7 +28,17 @@ class BoardBuilder {
         }
     }
 
-    buildMines() {
+    buildMines(fixedMines = null) {
+        if (Array.isArray(fixedMines)){
+            this.board.mines = fixedMines.length;
+            for(const [row, col] of fixedMines) {
+                if (row >= 0 && col >= 0 && row < this.board.rows && col < this.board.cols) {
+                    this.board.grid[row][col].isMine = true;
+                }
+            }
+            return;
+        }
+        
         let minesPlaced = 0;
         while (minesPlaced < this.board.mines) {
             const row = Math.floor(Math.random() * this.board.rows);
@@ -63,42 +76,40 @@ class BoardBuilder {
     }
 }
 
-class EasyBoardBuilder extends BoardBuilder {
+export class EasyBoardBuilder extends BoardBuilder {
     buildDimensions() {
         this.board.rows = 9;
         this.board.cols = 9;
         this.board.mines = 10;
-        this.board.cellSize = 40;
     }
 }
 
-class IntermediateBoardBuilder extends BoardBuilder {
+export class IntermediateBoardBuilder extends BoardBuilder {
     buildDimensions() {
         this.board.rows = 16;
         this.board.cols = 16;
         this.board.mines = 40;
-        this.board.cellSize = 34;
     }
 }
 
-class HardBoardBuilder extends BoardBuilder {
+export class HardBoardBuilder extends BoardBuilder {
     buildDimensions() {
         this.board.rows = 16;
         this.board.cols = 30;
         this.board.mines = 99;
-        this.board.cellSize = 30;
     }
 }
 
-class BoardDirector {
+export class BoardDirector {
     constructor(builder) {
         this.builder = builder;
     }
     
-    constructBoard() {
+    constructBoard(fixedMines = null) {
+        this.builder.reset();
         this.builder.buildDimensions();
         this.builder.buildCells();
-        this.builder.buildMines();
+        this.builder.buildMines(fixedMines);
         this.builder.buildCounts();
     }
 
