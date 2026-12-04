@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Buscaminas</title> 
     <link rel = "stylesheet" href="style.css">
-    <script src="game.js"></script>
+    <script type="module" src="GameController.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
@@ -16,12 +16,13 @@
         <div class="grid"></div>
         <div>Banderas: <span id= "flags-left"></span></div>
         <div>Tiempo: <span id="timer">0</span>s</div>
-        <div id = "resultGame"></div>
+        <div id = "result-game"></div>
         <select id = "level-select">
             <option value="easy">Facil (9x9)</option>
             <option value="intermediate">Medio (16x16)</option>
             <option value="hard">Dificil (16x30)</option>
         </select>
+        <button id="restart-btn">Nueva partida</button>
     </div>
 </body>
 </html>
