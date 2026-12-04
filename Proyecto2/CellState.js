@@ -1,39 +1,54 @@
-class CellState {
-    leftClick(cell, game) {}
-    rightClick(cell, game) {}
-    getClassName() {return '';}
+export class CellState {
+    reveal(cell, game) {}
+    toggleFlag(cell, game) {}
+    getStatus() {
+        return '';
+    }
 }
 
-class HiddenState extends CellState {
-    leftClick(cell, game){
+export class HiddenState extends CellState {
+    reveal(cell, game){
         game.revealCell(cell.row, cell.col);
     }
 
-    rightClick(cell, game){
+    toggleFlag(cell, game){
         if(game.flagsUsed < game.totalMines){
             cell.setState(new FlaggedState());
             game.flagsUsed++;
         }
     }
     
-    getClassName() {
-        return '';
+    getStatus() {
+        return 'hidden';
     }
 }
 
-class FlaggedState extends CellState {
-    leftClick(cell, game){
+export class FlaggedState extends CellState {
+    reveal(cell, game){
     }
 
-    rightClick(cell, game){
+    toggleFlag(cell, game){
+        cell.setState(new HiddenState());
+        game.flagsUsed--;
     }
 
-    getClassName() {
-        return 'checked';
+    getStatus() {
+        return 'flagged';
     }
 }
 
-class Cell {
+export class RevealedState extends CellState {
+    reveal(cell, game) {
+    }
+    toggleFlag(cell, game) {
+        // No se puede colocar bandera sobre una casilla ya descubierta
+    }
+
+    getStatus() {
+        return 'revealed';
+    }
+}
+export class Cell {
     constructor(row, col) {
         this.row = row;
         this.col = col;
@@ -46,12 +61,14 @@ class Cell {
         this.state = newState;
     }
 
-    onLeftClick(game) {
-        this.state.leftClick(this, game);
+    getStatus() {
+        return this.state.getStatus();
     }
     
-    onRightClick(game) {
-        this.state.rightClick(this, game);
+    reveal(game) {
+        this.state.reveal(this, game);
     }
-    
+    toggleFlag(game) {
+        this.state.toggleFlag(this, game);
+    }
 }
